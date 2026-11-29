@@ -10,7 +10,7 @@ A responsive Weather Application built using **React.js and Material UI**, featu
 ![Weather App Home Page](home.png)
 
 ### Weather Results
-![Weather Results](sunny.png)
+![Weather Results](Sunny.png)
 ![Weather Results](rainy.png)
 ![Weather Results](cold.png)
 
