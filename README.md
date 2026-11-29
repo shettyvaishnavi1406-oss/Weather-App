@@ -1,21 +1,74 @@
-<<<<<<< HEAD
-# React + Vite
+#  Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive Weather Application built using **React.js and Material UI**, featuring a clean interface to display weather information based on user input.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [Weather App](https://weather-app-c3vr.onrender.com)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📸 Screenshots
 
-## React Compiler
+### Home Page
+![Weather App Home Page](home.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Weather Results
+![Weather Results](sunny.png)
+![Weather Results](rainy.png)
+![Weather Results](cold.png)
 
-## Expanding the Oxlint configuration
+##  Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-=======
-# Weather-App
-React based weather app
->>>>>>> a58364f3dc0e6cbd9331c3f1c9d4a00bb482a1a2
+- Search and view weather information.
+- Dynamic weather images based on temperature and humidity.
+- Clean and user-friendly Material UI interface.
+- Responsive design.
+
+##  How It Works
+
+The application takes weather information and dynamically displays the corresponding weather image based on the temperature and humidity values.
+
+**Weather Image Selection Logic:**
+
+| Condition | Displayed Image |
+|---|---|
+| Humidity > 80% | 🌧️ Rain |
+| Humidity ≤ 80% AND Temperature > 15°C | ☀️ Hot |
+| Humidity ≤ 80% AND Temperature ≤ 15°C | ❄️ Cold |
+
+The image selection is implemented using nested ternary operators:
+
+```jsx
+<CardMedia
+    sx={{ height: 140 }}
+    image={
+        info.humidity > 80
+            ? rainURL
+            : info.temp > 15
+                ? hotURL
+                : coldURL
+    }
+    title="Weather condition"
+/>
+```
+
+The humidity condition is checked first. If it is not satisfied, the application checks the temperature to decide which image to display.
+
+##  Tech Stack
+
+- **Frontend:** React.js
+- **UI Framework:** Material UI
+- **Styling:** CSS
+- **Deployment:** Render
+
+##  Live Deployment
+
+[**Weather App – Live Demo**](https://weather-app-c3vr.onrender.com)
+
+##  Author
+
+**Vaishnavi Shetty**
+
+- GitHub: [@shettyvaishnavi1406-oss](https://github.com/shettyvaishnavi1406-oss)
+- LinkedIn: [Vaishnavi Shetty](https://www.linkedin.com/in/vaishnavi-shetty-129826395/)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
